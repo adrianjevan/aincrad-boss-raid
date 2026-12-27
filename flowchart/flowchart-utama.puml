@@ -1,9 +1,10 @@
 @startuml
-skinparam dpi 130
+skinparam dpi 140
 skinparam backgroundColor #FFFFFF
 skinparam shadowing false
 skinparam defaultFontName Arial
-skinparam defaultFontSize 12
+skinparam defaultFontSize 13
+skinparam padding 2
 skinparam ArrowColor #222222
 skinparam ActivityBackgroundColor #F8FAFC
 skinparam ActivityBorderColor #334155
@@ -16,44 +17,21 @@ title Flowchart 1: Alur Utama Program Aincrad Boss Raid
 
 start
 
-:Inisialisasi status awal:
-maxHP = 100, hp = 100
-maxMP = 60, mp = 60
-atk = 25, potion = 3
-koin = 0, lantai = 1, lanjut = "y";
+:Inisialisasi: maxHP=100, hp=100, maxMP=60, mp=60, atk=25, potion=3, koin=0, lantai=1, lanjut="y"
+Tampilkan judul "Aincrad Boss Raid";
 
-:Tampilkan judul "Aincrad Boss Raid";
+while (lantai <= 7 dan (lanjut == "y" atau "Y")?) is (ya)
+  :Tentukan nama bos lantai 1-7 (Frenzy Boar, Illfang, Baran, Fatal Scythe, Gleam Eyes, Skull Reaper, Heathcliff)
+  Hitung status bos: hpBos = 40 + (lantai * 40), atkBos = lantai * 5 (khusus lantai 7: hpBos = 500, atkBos = 55)
+  Set bertahan = false, giliran = 1 | Tampilkan nomor lantai dan nama bos;
 
-while (lantai <= 7 dan\nlanjut == "y" atau "Y"?) is (ya)
-  :Tentukan nama bos sesuai lantai (1-7):
-  1: Frenzy Boar | 2: Illfang the Kobold Lord
-  3: Baran General Taurus | 4: The Fatal Scythe
-  5: The Gleam Eyes | 6: The Skull Reaper
-  7: Heathcliff;
-
-  :Hitung status bos:
-  hpBos = 40 + (lantai * 40)
-  atkBos = lantai * 5;
-
-  if (lantai == 7?) then (ya)
-    :Set Final Boss:
-    hpBos = 500, atkBos = 55;
-  else (tidak)
-  endif
-
-  :bertahan = false, giliran = 1
-  Tampilkan Lantai dan nama bos;
-
-  :<b>[Sub-Alur A] Pertarungan</b>
-  (selama hp > 0 dan hpBos > 0); <<#E0F2FE>>
+  :<b>[Sub-Alur A] Pertarungan</b> (selama hp > 0 dan hpBos > 0); <<#E0F2FE>>
 
   if (hp <= 0?) then (ya)
     :Tampilkan "Game Over"
     lanjut = "n";
   else (tidak)
-    :Tampilkan bos kalah
-    hadiah = lantai * 20
-    persenHP = (hp * 100) / maxHP;
+    :Tampilkan bos kalah | hadiah = lantai * 20 | persenHP = (hp * 100) / maxHP;
 
     if (persenHP == 100?) then (ya)
       :bonus = 50;
@@ -63,28 +41,18 @@ while (lantai <= 7 dan\nlanjut == "y" atau "Y"?) is (ya)
       :bonus = 0;
     endif
 
-    :koin = koin + hadiah + bonus
-    Tampilkan sisa HP, hadiah, bonus, dan total koin;
+    :koin = koin + hadiah + bonus | Tampilkan sisa HP, hadiah, bonus, dan total koin;
 
-    if (lantai % 3 == 0 dan\nlantai < 7?) then (ya)
-      :Level Up:
-      maxHP = maxHP * 2, maxMP = maxMP + 20
-      atk = atk + 10, hp = maxHP, mp = maxMP
-      Tampilkan info Level Up;
-
-      :<b>[Sub-Alur B] Toko Item</b>
-      (selama shop != "3"); <<#DCFCE7>>
+    if (lantai % 3 == 0 dan lantai < 7?) then (ya)
+      :Level Up (maxHP*=2, maxMP+=20, atk+=10, HP & MP penuh) -> <b>[Sub-Alur B] Toko Item</b> (selama shop != "3"); <<#DCFCE7>>
     else (tidak)
     endif
 
     if (lantai < 7?) then (ya)
-      :Tampilkan prompt lanjut (y/n)
-      Input lanjut;
-
-      while (lanjut bukan y, Y, n, atau N?) is (ya)
-        :Tampilkan "Input salah, ketik y atau n"
-        Input ulang lanjut;
-      endwhile (tidak)
+      repeat
+        :Input lanjut (y/n) [cetak error jika salah];
+      repeat while (lanjut bukan y, Y, n, atau N?) is (ya)
+      ->tidak;
     else (tidak)
     endif
 
