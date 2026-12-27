@@ -1,23 +1,22 @@
-# Aincrad Boss Raid (Turn-Based Game)
+# Aincrad Boss Raid
 
-Tugas Proyek MK Berpikir Komputasional dan Pengenalan Pemrograman (BKPP) - Kelompok 19, Prodi S1 Teknologi Informasi.
+Tugas Proyek mata kuliah Berpikir Komputasional dan Pengenalan Pemrograman (BKPP), Kelompok 19, S1 Teknologi Informasi.
 
-Program game *turn-based* berbasis terminal yang dibuat menggunakan bahasa Go tanpa library tambahan (hanya `fmt`), memanfaatkan tipe data dasar (`string`, `int`, `float64`, `bool`), percabangan, dan perulangan.
+Game *turn-based* sederhana di terminal yang dibuat memakai bahasa Go tanpa library tambahan (hanya `fmt`). Program ini menggunakan tipe data dasar (`string`, `int`, `float64`, `bool`), percabangan, dan perulangan.
 
-## Cara Menjalankan Program
+## Cara Menjalankan
 
-Pastikan Go sudah terpasang, lalu jalankan perintah berikut di terminal:
+Jalankan lewat terminal dengan perintah:
 
 ```bash
 go run main.go
 ```
 
-## Struktur Repository
+## Isi Repository
 
-- `main.go`: Kode program utama Aincrad Boss Raid (7 lantai).
-- `go.mod`: Konfigurasi modul Go.
-- `flowchart/flowchart-utama.puml` & `flowchart/flowchart-utama.png`: Sumber PlantUML dan gambar Flowchart Alur Utama.
-- `flowchart/flowchart-pertarungan-toko.puml` & `flowchart/flowchart-pertarungan-toko.png`: Sumber PlantUML dan gambar Flowchart Sub-Alur Pertarungan & Toko Item.
+- `main.go`: kode program utama Aincrad Boss Raid (7 lantai).
+- `go.mod`: file konfigurasi modul Go agar folder proyek dikenali oleh Go.
+- `flowchart/`: berisi file sumber PlantUML (`.puml`) dan hasil gambarnya (`.png`) untuk Flowchart Alur Utama dan Flowchart Sub-Alur Pertarungan & Toko Item.
 
 ## Flowchart dan Penjelasan
 
@@ -29,9 +28,9 @@ go run main.go
 
 ### Penjelasan Alur Program
 
-Alur program dimulai dari inisialisasi status awal pemain (HP 100, MP 60, ATK 25, 3 Potion, 0 Koin, dan lantai 1), lalu masuk ke perulangan utama selama lantai masih di bawah atau sama dengan 7 dan pemain memilih lanjut (`y`/`Y`). Di setiap lantai, program menentukan nama, HP, dan ATK bos sesuai nomor lantai (khusus lantai 7 sebagai bos terakhir Heathcliff dengan 500 HP dan 55 ATK), lalu menjalankan sub-alur pertarungan selama HP pemain dan HP bos masih di atas 0.
+Program dimulai dengan mengatur status awal pemain, yaitu 100 HP, 60 MP, 25 ATK, 3 Potion, 0 koin, dan mulai dari lantai 1. Setelah itu, permainan masuk ke perulangan utama selama lantai belum lewat dari 7 dan pemain masih memilih lanjut. Di tiap lantai, program menentukan nama, HP, dan ATK bos sesuai nomor lantai, lalu masuk ke giliran pertarungan selama HP pemain dan HP bos masih di atas 0. Khusus lantai 7, status bos diubah menjadi bos terakhir Heathcliff dengan 500 HP dan 55 ATK.
 
-Pada setiap giliran pertarungan, pemain memilih salah satu dari 4 aksi: Serang (menghasilkan *critical hit* 1,5x setiap kelipatan 3 giliran), Skill (2x ATK dengan biaya 20 MP), Potion (+50 HP jika masih punya potion dan HP belum penuh), atau Bertahan (+10 MP dan mengurangi serangan bos 50%). Jika input tidak valid atau syarat aksi belum terpenuhi, pesan error ditampilkan dan bos tidak menyerang balik. Setelah bos kalah, pemain mendapat koin hadiah dan bonus berdasarkan persentase sisa HP. Khusus setelah lantai 3 dan lantai 6, pemain otomatis naik level (HP dan MP penuh) lalu masuk ke sub-alur Toko Item untuk membeli Potion (30 koin, maks. 5) atau menambah ATK +10 (50 koin), sebelum ditanya apakah ingin lanjut ke lantai berikutnya hingga permainan berakhir karena Game Over, keluar, atau menaklukkan lantai 7.
+Pada tiap giliran, pemain memilih aksi 1 sampai 4. Jika input salah atau syarat aksinya belum cukup, seperti MP kurang, Potion habis, atau HP sudah penuh, program mencetak pesan error dan bos tidak menyerang balik. Jika aksinya sah, efek serangan atau pemulihan dijalankan, lalu bos membalas selama masih hidup dengan serangan terpotong setengah saat pemain bertahan. Begitu bos kalah, pemain mendapat koin hadiah dan bonus berdasarkan persentase sisa HP. Khusus setelah lantai 3 dan lantai 6, pemain naik level dengan HP dan MP penuh lalu masuk ke Toko Item untuk membeli Potion atau menambah ATK. Sebelum naik lantai, program menanyakan apakah pemain ingin lanjut atau berhenti sampai permainan berakhir karena kalah, keluar, atau menyelesaikan lantai 7.
 
 ## Pseudocode
 
