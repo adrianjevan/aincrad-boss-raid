@@ -2,7 +2,7 @@
 
 Tugas Proyek mata kuliah Berpikir Komputasional dan Pengenalan Pemrograman (BKPP), Kelompok 19, S1 Teknologi Informasi.
 
-Game *turn-based* sederhana di terminal yang dibuat memakai bahasa Go tanpa library tambahan (hanya `fmt`). Program ini menggunakan tipe data dasar (`string`, `int`, `float64`, `bool`), percabangan, dan perulangan.
+Game *turn-based* sederhana di terminal yang dibuat memakai bahasa Go tanpa library tambahan (hanya `fmt`). Program ini menggunakan tipe data dasar (`string`, `int`, `float64`, `bool`), percabangan (`for-do`, `while-do`), dan perulangan (`if-else`).
 
 ## Cara Menjalankan
 
