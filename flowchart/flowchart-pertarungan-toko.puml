@@ -1,0 +1,129 @@
+@startuml
+skinparam dpi 130
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam ArrowColor #222222
+skinparam ActivityBackgroundColor #F8FAFC
+skinparam ActivityBorderColor #334155
+skinparam ActivityDiamondBackgroundColor #FFFBEB
+skinparam ActivityDiamondBorderColor #B45309
+skinparam ActivityStartColor #0F172A
+skinparam ActivityEndColor #0F172A
+skinparam PartitionBorderColor #64748B
+skinparam PartitionBackgroundColor #FFFFFF
+
+title Flowchart 2: Sub-Alur Pertarungan & Toko Item
+
+partition "Sub-Alur A: Pertarungan (selama hp > 0 dan hpBos > 0)" {
+  start
+
+  while (hp > 0 dan hpBos > 0?) is (ya)
+    :valid = false
+    Tampilkan status giliran, HP, MP, Potion,
+    HP Bos, ATK Bos, dan Menu Aksi (1-4)
+    Input aksi;
+
+    if (aksi == "1"?) then (ya)
+      if (giliran % 3 == 0?) then (ya)
+        :dmg = atk * 1.5
+        Tampilkan
+        "Critical! Damage:" dmg;
+      else (tidak)
+        :dmg = atk
+        Tampilkan
+        "Serang biasa. Damage:" dmg;
+      endif
+      :hpBos = hpBos - dmg
+      valid = true;
+    elseif (aksi == "2"?) then (ya)
+      if (mp >= 20?) then (ya)
+        :mp = mp - 20
+        dmg = atk * 2
+        hpBos = hpBos - dmg
+        Tampilkan "Skill digunakan!"
+        valid = true;
+      else (tidak)
+        :Tampilkan "MP tidak cukup";
+      endif
+    elseif (aksi == "3"?) then (ya)
+      if (potion <= 0?) then (ya)
+        :Tampilkan
+        "Potion habis";
+      elseif (hp >= maxHP?) then (ya)
+        :Tampilkan
+        "HP sudah penuh";
+      else (tidak)
+        :hp = hp + 50
+        Jika hp > maxHP -> hp = maxHP
+        potion = potion - 1
+        Tampilkan HP pulih & sisa potion
+        valid = true;
+      endif
+    elseif (aksi == "4"?) then (ya)
+      :bertahan = true
+      mp = mp + 10
+      Jika mp > maxMP -> mp = maxMP
+      Tampilkan "Bertahan aktif, MP +10"
+      valid = true;
+    else (tidak)
+      :Tampilkan
+      "Input salah, pilih 1-4";
+    endif
+
+    if (valid == true?) then (ya)
+      if (hpBos > 0?) then (ya)
+        if (bertahan == true?) then (ya)
+          :dmgBos = atkBos * 0.5
+          bertahan = false;
+        else (tidak)
+          :dmgBos = atkBos;
+        endif
+        :hp = hp - dmgBos
+        Tampilkan bos menyerang sebesar dmgBos;
+      else (tidak)
+      endif
+      :giliran = giliran + 1;
+    else (tidak)
+    endif
+  endwhile (tidak)
+
+  stop
+}
+
+partition "Sub-Alur B: Toko Item (kelipatan 3 lantai, lantai < 7)" {
+  start
+  :shop = "";
+
+  while (shop != "3"?) is (ya)
+    :Tampilkan Koin, ATK, Potion, dan Menu Toko (1-3)
+    Input shop;
+
+    if (shop == "1"?) then (ya)
+      if (potion >= 5?) then (ya)
+        :Tampilkan "Potion sudah penuh";
+      elseif (koin >= 30?) then (ya)
+        :koin = koin - 30
+        potion = potion + 1
+        Tampilkan berhasil beli potion;
+      else (tidak)
+        :Tampilkan "Koin kurang";
+      endif
+    elseif (shop == "2"?) then (ya)
+      if (koin >= 50?) then (ya)
+        :koin = koin - 50
+        atk = atk + 10
+        Tampilkan ATK naik;
+      else (tidak)
+        :Tampilkan "Koin kurang";
+      endif
+    elseif (shop != "3"?) then (ya)
+      :Tampilkan "Pilihan salah, pilih 1-3";
+    else (tidak)
+    endif
+  endwhile (tidak)
+
+  stop
+}
+@enduml
